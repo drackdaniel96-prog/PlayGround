@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Light — Arena Drop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" width="1280" height="720" aria-label="Last Light arena game"></canvas>
+    <div class="scanlines"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">L</span><span>LAST<span class="brand-light">LIGHT</span></span><i>ARENA DROP</i></div>
+      <div class="match-info"><span class="live-dot"></span> LIVE MATCH <b id="phaseLabel">DROP ZONE</b></div>
+      <button id="soundBtn" class="sound-btn" aria-label="Toggle sound">◖))</button>
+    </header>
+    <section class="hud top-left">
+      <div class="squad-title"><span class="mini-icon">⌖</span> SOLO QUEUE <span class="chip">RANKED</span></div>
+      <div class="round-line"><strong>01</strong><span> / 01</span><em>THE FRONTIER</em></div>
+      <div class="players-line"><span class="people-icon">♟</span> <b id="aliveCount">12</b> <span>REMAINING</span></div>
+    </section>
+    <section class="hud top-right">
+      <div class="map-card">
+        <div class="map-grid"></div><div class="map-land land-a"></div><div class="map-land land-b"></div>
+        <div class="map-ring"></div><div class="map-player"></div><div class="map-mark m1"></div><div class="map-mark m2"></div>
+        <span class="map-label">NORTH RIDGE</span><span class="map-coords">34° 08′ N</span>
+      </div>
+      <div class="ring-count"><small>RING CLOSING IN</small><strong id="timer">02:14</strong><span>⌁  180 M</span></div>
+    </section>
+    <div class="center-notice" id="notice"></div>
+    <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <section class="hud bottom-left">
+      <div class="legend-card">
+        <div class="legend-avatar"><span>V</span><i></i></div>
+        <div class="legend-copy"><strong>VANTAGE</strong><small>RECON · PATHFINDER</small></div>
+        <div class="legend-level">LVL <b>04</b></div>
+      </div>
+      <div class="vitals"><div class="vital-label"><span>SHIELD</span><b id="shieldNum">75</b></div><div class="bar shield-bar"><i id="shieldBar"></i></div><div class="vital-label health-label"><span>HEALTH</span><b id="healthNum">100</b></div><div class="bar health-bar"><i id="healthBar"></i></div></div>
+    </section>
+    <section class="hud bottom-center">
+      <div class="ability-row">
+        <div class="ability"><kbd>Q</kbd><span class="ability-glyph">◎</span><small>PULSE</small><i class="cooldown" id="pulseCd"></i></div>
+        <div class="ability tactical"><kbd>SHIFT</kbd><span class="ability-glyph">➤</span><small>PHASE DASH</small><i class="cooldown" id="dashCd"></i></div>
+        <div class="ability"><kbd>E</kbd><span class="ability-glyph">＋</span><small>USE / LOOT</small></div>
+      </div>
+    </section>
+    <section class="hud bottom-right">
+      <div class="weapon-kicker">ASSAULT RIFLE <span>▰▰▰</span></div>
+      <div class="weapon-name">R-301 <span>CARBINE</span></div>
+      <div class="ammo-row"><strong id="ammo">24</strong><span>/ <b id="reserve">144</b></span><button id="reloadBtn">R RELOAD</button></div>
+      <div class="weapon-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <div class="killfeed" id="killfeed"><span class="feed-icon">✦</span> <b>YOU</b> dropped into the arena <time>NOW</time></div>
+    <div class="start-screen" id="startScreen">
+      <div class="start-backdrop"></div>
+      <div class="start-content">
+        <div class="eyebrow"><span></span> SEASON 04 <span class="eyebrow-line"></span> FRONTIER RECKONING</div>
+        <div class="title-wrap"><div class="title-shadow">LAST<br>LIGHT</div><h1>LAST<br><span>LIGHT</span></h1><p class="title-tag">ONE SQUAD. ONE CHANCE. <b>OWN THE DROP.</b></p></div>
+        <p class="intro">The storm is closing. Twelve contenders enter the frontier.<br>Only one makes it out.</p>
+        <button id="playBtn" class="play-btn"><span>DROP INTO THE ARENA</span><b>↗</b></button>
+        <div class="control-hint"><span>W A S D</span> MOVE <i>·</i> <span>MOUSE</span> AIM <i>·</i> <span>CLICK</span> FIRE</div>
+      </div>
+      <div class="start-legend"><div class="legend-portrait">V</div><div><small>YOUR LEGEND</small><strong>VANTAGE</strong><span>THE TRACKER</span></div><div class="start-separator"></div><div class="legend-note">"Every trail<br>leads somewhere."</div></div>
+      <div class="drop-tag"><span>DROP SHIP // 04</span><b>SECTOR 7</b><i>● ● ●</i></div>
+      <div class="start-version">LL // BUILD 04.27.26</div>
+    </div>
+    <div class="end-screen hidden" id="endScreen"><div class="end-card"><div class="eyebrow">MATCH COMPLETE</div><h2 id="endTitle">CHAMPION</h2><p id="endText">The frontier is yours.</p><div class="stat-row"><div><strong id="killsStat">0</strong><small>ELIMINATIONS</small></div><div><strong id="timeStat">00:00</strong><small>SURVIVAL TIME</small></div></div><button id="againBtn" class="play-btn"><span>DROP AGAIN</span><b>↗</b></button></div></div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
